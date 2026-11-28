@@ -12,30 +12,48 @@ To solve the issue of managing the lifecycle and harvest dates of crops I plan o
 
 ## Tech Stack
 
-- **Language:** React, JavaScript, CSS, HTML, JSON(if not using CSV).
-- **Libraries:** PapaParse or React-CSV-Reader
+- **Language:** React, JavaScript, HTML, CSV.
+- **Libraries:** PapaParse, date-fns, 
 
 ## Setup
 
 ```bash
-git clone https://github.com/you/your-project
-cd your-project
+git clone https://github.com/Penguin4tonight/CS193Project.git
+cd CS193Project
+cd React-Agriculture
+npm install
+npm install papaparse
+npm install date-fns
 ```
 
 ## Usage
-
-How to actually run the thing, with examples.
-
-```bash
-./backup.sh ~/Documents
+Starting from the root directory of the project
 ```
+cd React-Agriculture
+npm run dev
+```
+
+On the GUI before you do anything you should click Grab Data to grab the data in the csv.
+Once you have done that you can Enter data into the 5 boxes for a new crop entry.
+The boxes in order are 
+1. Crop_type: the name of the crop
+2. Start_date: the date you planted the crop. (YYYY/MM/DD)
+3. Life_span_here: a number on how many days the crop is expected to live from seed to death
+4. Germination_span: a number on how many days it takes to reach Germination stage
+5. Vegetative_Growth: a number on how many days it takes to reach Vegetative Growth stage
+6. Reproductive_Growh: a number on how many days it takes to reach Reproductive Growth stage
+7. Fruit_Development: a number on how many days it takes to reach Fruit Development Stage
+8. Maturity: a number on how many days it takes to reach maturity
+(All boxes that require a number should be the number of days since the start_date)
+
+Pressing Add Data, adds the entry to the current data which should be displayed on screen.
+In order to save the data click the Save Data button, which will download a csv to your laptop. 
+Take that csv and place it into the public folder where it will ask if you want to replace the current csv.
+Click yes that you want to replace, once you have done that the next time you do npm run dev to run the application again you can click Grab Data and your updated data should be displayed. 
 
 ## Roadmap
 
-Features you haven't built yet but plan to (pull these from your
-"Schedule" quadrant in the Eisenhower Matrix).
-
-- [ ] Colors to demonstrate lifecycle of Crops.
+- [X] Colors to demonstrate lifecycle of Crops.
 - [ ] Small Crop images to help individual when it comes to looking at site.
 - [ ] Ability to display crop lifecycles from most urgent to least urgent. 
 
